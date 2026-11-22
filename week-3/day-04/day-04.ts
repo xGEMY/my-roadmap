@@ -177,11 +177,10 @@ console.log(typeSpecific(false));
 /*------------------*/
 
 enum medicineCategory {
-    Tablets,
-    Capsules,
-    Vials,
-    Syrups,
-    Other
+    Tablets = "Tablets",
+    Capsules = "Capsules",
+    Syrups = "Syrups",
+    Injections = "Injections"
 }
 
 interface Medicine {
