@@ -176,7 +176,7 @@ console.log(typeSpecific(false));
 
 /*------------------*/
 
-enum medicineCategory {
+Enum MedicineCategory {
     Tablets = "Tablets",
     Capsules = "Capsules",
     Syrups = "Syrups",
@@ -189,7 +189,7 @@ interface Medicine {
     price: number;
     quantity: number;
     manufacturer?: string;
-    medicineCategory?: medicineCategory;
+    medicineCategory?: MedicineCategory;
     createdAt?: Date;
     updatedAt?: Date;
 }
@@ -211,7 +211,7 @@ let medicines: Medicine[] = [
         price: 50,
         quantity: 120,
         manufacturer: "Pharco",
-        medicineCategory: medicineCategory.Tablets
+        medicineCategory: MedicineCategory.Tablets
     },
     {
         id: 2,
@@ -219,14 +219,14 @@ let medicines: Medicine[] = [
         price: 210,
         quantity: 40,
         manufacturer: "GSK",
-        medicineCategory: medicineCategory.Tablets
+        medicineCategory: MedicineCategory.Tablets
     },
     {
         id: 3,
         name: "Warfarin",
         price: 30,
         quantity: 0,
-        medicineCategory: medicineCategory.Tablets
+        medicineCategory: MedicineCategory.Tablets
     },
 ];
 
@@ -236,7 +236,7 @@ let medicineSupplier: SupplierMedicine = {
     price: 50,
     quantity: 100,
     manufacturer: "GSK",
-    medicineCategory: medicineCategory.Tablets,
+    medicineCategory: MedicineCategory.Tablets,
 
     supplier: {
         name: "Nile Company",
