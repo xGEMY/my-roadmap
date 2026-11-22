@@ -264,11 +264,11 @@ function medicineStatus(value: string | number, medicines: Medicine[]): string {
     );
 
     if (medicine.quantity > 10) {
-        return `${medicine.name} | ID: ${medicine.id} | price: ${medicine.price.toFixed(2)} EGP |Quantity: ${medicine.quantity} | is in stock | Total Stock Value: ${totalStockValue.toFixed(2)} EGP`;
+        return `${medicine.name} | ID: ${medicine.id} | price: ${medicine.price.toFixed(2)} EGP | Quantity: ${medicine.quantity} | is in stock | Total Stock Value: ${totalStockValue.toFixed(2)} EGP`;
     }
 
     if (medicine.quantity > 0) {
-        return `${medicine.name} | ID: ${medicine.id} | price: ${medicine.price.toFixed(2)} EGP |Quantity: ${medicine.quantity} | low on stock | Total Stock Value: ${totalStockValue.toFixed(2)} EGP`;
+        return `${medicine.name} | ID: ${medicine.id} | price: ${medicine.price.toFixed(2)} EGP | Quantity: ${medicine.quantity} | low on stock | Total Stock Value: ${totalStockValue.toFixed(2)} EGP`;
     }
 
     return `${medicine.name} | ID: ${medicine.id} | price: ${medicine.price.toFixed(2)} EGP | Quantity: ${medicine.quantity} | out of stock | Total Stock Value: ${totalStockValue.toFixed(2)} EGP`;
