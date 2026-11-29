@@ -74,7 +74,7 @@ Each day has its own tutorials file (video links + concepts) and lab exercises f
 
 ## Graduation Project
 
-See [graduation-project.md](graduation-project.md) for the Final Week 2 Challenge and the Week 2 Graduation Gate.
+See [graduation-project.md](graduation-project/graduation-project.md) for the Final Week 2 Challenge and the Week 2 Graduation Gate.
 
 ---
 
