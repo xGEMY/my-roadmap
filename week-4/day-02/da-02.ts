@@ -40,3 +40,80 @@ console.log(medicine1.price);
 console.log(Medicine.pharmacyName);
 
 console.log(Medicine.convertToPiastres(25));
+
+/*-------------*/
+
+class InventoryItem {
+    medicineName: string;
+    unitPrice: number;
+    private _quantity: number;
+    private _expiryDate: Date;
+
+    constructor(medicineName: string, unitPrice: number, quantity: number, expiryDate: Date) {
+        this.medicineName = medicineName;
+        this.unitPrice = unitPrice;
+        this._quantity = quantity;
+        this._expiryDate = expiryDate;
+    }
+
+    // Getter
+    get quantity(): number {
+        return this._quantity;
+    }
+
+    // Setter
+    set quantity(value: number) {
+        if (value < 0) {
+            throw new Error("Quantity cannot be negative");
+        }
+        this._quantity = value;
+    }
+
+    // Add Stock
+    addStock(amount: number): void {
+        if (amount <= 0) {
+            throw new Error("Amount must be greater than zero");
+        }
+
+        this._quantity += amount;
+    }
+
+    // Remove Stock
+    removeStock(amount: number): void {
+        if (amount <= 0) {
+            throw new Error("Amount must be greater than zero");
+        }
+
+        if (amount > this._quantity) {
+            throw new Error("Insufficient stock");
+        }
+
+        this._quantity -= amount;
+    }
+
+    // Check Expiry --- معرفتش اعملها getter 
+    isExpired(comparisonDate: Date): boolean {
+    return this._expiryDate < comparisonDate;
+    }
+
+    // Inventory Summary
+    getMedInventorySummary(): string {
+        return 'Medicine name: ' + this.medicineName +
+            ', unitPrice: ' + this.unitPrice +
+            ', quantity: ' + this.quantity +
+            ', expiryDate: ' + this._expiryDate;
+    }
+}
+
+const inventoryItem1 = new InventoryItem("Aspirin", 40, 100, new Date("2028-12-31"));
+const inventoryItem2 = new InventoryItem("Augmentin", 210, 70, new Date("2026-11-31"));
+
+
+inventoryItem1.removeStock(3);
+inventoryItem1.removeStock(15);
+
+console.log(inventoryItem1.quantity);
+console.log(inventoryItem1.getMedInventorySummary());
+console.log(inventoryItem1.isExpired(new Date("2026-12-7")));
+console.log(inventoryItem2.isExpired(new Date("2026-12-7")));
+
