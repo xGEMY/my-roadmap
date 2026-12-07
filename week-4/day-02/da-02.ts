@@ -96,6 +96,18 @@ class InventoryItem {
     return this._expiryDate < comparisonDate;
     }
 
+    //Discount limit
+    static readonly MAX_DISCOUNT_PERCENTAGE = 50;
+
+    MaxDiscountPercentage(amount: number): number {
+        if (amount < 0 || amount > InventoryItem.MAX_DISCOUNT_PERCENTAGE) {
+        throw new Error("Discount must be between 0 and 50%");
+        }
+
+        return this.unitPrice * (amount / 100);
+    }
+
+
     // Inventory Summary
     getMedInventorySummary(): string {
         return 'Medicine name: ' + this.medicineName +
@@ -116,4 +128,3 @@ console.log(inventoryItem1.quantity);
 console.log(inventoryItem1.getMedInventorySummary());
 console.log(inventoryItem1.isExpired(new Date("2026-12-7")));
 console.log(inventoryItem2.isExpired(new Date("2026-12-7")));
-
