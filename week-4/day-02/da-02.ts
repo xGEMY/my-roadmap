@@ -117,14 +117,28 @@ class InventoryItem {
     }
 }
 
-const inventoryItem1 = new InventoryItem("Aspirin", 40, 100, new Date("2028-12-31"));
-const inventoryItem2 = new InventoryItem("Augmentin", 210, 70, new Date("2026-11-31"));
 
+const inventoryItem1 = new InventoryItem("Aspirin", 40, 10, new Date("2028-12-31"));
 
-inventoryItem1.removeStock(3);
-inventoryItem1.removeStock(15);
+inventoryItem1.addStock(5);
+inventoryItem1.removeStock(4);
+inventoryItem1.removeStock(11);
+inventoryItem1.removeStock(1);
+inventoryItem1.addStock(0);
+inventoryItem1.addStock(-3);
+
 
 console.log(inventoryItem1.quantity);
 console.log(inventoryItem1.getMedInventorySummary());
 console.log(inventoryItem1.isExpired(new Date("2026-12-7")));
 console.log(inventoryItem2.isExpired(new Date("2026-12-7")));
+
+//For each operation below, decide whether it should be a getter, setter, or regular method. Explain your choice:
+
+//Read the current stock quantity ====> getter,
+//Change the medicine price ====> setter,
+//Remove 3 units from stock ====> regular method,
+//Calculate the total inventory value ====> regular method,
+//Check whether a batch is expired on a supplied date ====> regular method, 
+
+
