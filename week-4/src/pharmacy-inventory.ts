@@ -33,8 +33,13 @@ class Medicine {
     }
 }
 
+interface StockManageable {
+    addStock(quantity: number): void;
+    removeStock(quantity: number): void;
+}
 
-class InventoryItem {
+
+class InventoryItem implements StockManageable {
     medicine: Medicine;
     private quantity: number;
 
@@ -86,5 +91,25 @@ const item1 = new InventoryItem(medicine1, 100);
 item1.addStock(50);
 item1.removeStock(30);
 
+console.log(item1.totalValue); 
+console.log(item1.getSummary());
+
+abstract class StockMovement {
+    readonly id: number;
+    readonly medicineId: number;
+    readonly quantity: number;
+
+    constructor(id: number, medicineId: number, quantity: number) {
+        if (quantity <= 0) {
+            throw new Error("Quantity must be greater than zero");
+        }
+        this.id = id;
+        this.medicineId = medicineId;
+        this.quantity = quantity;
+    }
+
+    abstract applyTo(item: InventoryItem): void;
+    abstract getDescription(): string;
+}
 console.log(item1.totalValue); 
 console.log(item1.getSummary());
