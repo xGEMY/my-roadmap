@@ -20,6 +20,10 @@ class Medicine {
         price: number,
         category: MedicineCategory
     ) {
+        if (!Number.isInteger(medicineId) || medicineId <= 0) {
+        throw new Error("Medicine ID must be a positive integer");
+        }
+
         if (name.trim() === "") {
             throw new Error("Medicine name cannot be empty");
         }
@@ -27,7 +31,7 @@ class Medicine {
         if (price <= 0) {
             throw new Error("Price must be positive");
         }
-
+    
         this.medicineId = medicineId;
         this.name = name;
         this.price = price;
@@ -43,7 +47,7 @@ interface StockManageable {
 
 // 3. InventoryItem Class
 class InventoryItem implements StockManageable {
-    medicine: Medicine;
+    readonly medicine: Medicine;
     private quantity: number;
 
     constructor(medicine: Medicine, quantity: number) {
@@ -115,7 +119,7 @@ abstract class StockMovement {
 // 5. PurchaseMovement Class
 class PurchaseMovement extends StockMovement {
 
-    applyTo(item: InventoryItem): void {
+    override applyTo(item: InventoryItem): void {
         if (item.medicine.medicineId !== this.medicineId) {
             throw new Error("Medicine ID mismatch");
         }
@@ -123,7 +127,7 @@ class PurchaseMovement extends StockMovement {
         item.addStock(this.quantity);
     }
 
-    getDescription(): string {
+    override getDescription(): string {
         return `Purchase: Added ${this.quantity} units of Medicine ID ${this.medicineId}`;
     }
 }
@@ -131,7 +135,7 @@ class PurchaseMovement extends StockMovement {
 // 6. SaleMovement Class
 class SaleMovement extends StockMovement {
 
-    applyTo(item: InventoryItem): void {
+    override applyTo(item: InventoryItem): void {
         if (item.medicine.medicineId !== this.medicineId) {
             throw new Error("Medicine ID mismatch");
         }
@@ -139,7 +143,7 @@ class SaleMovement extends StockMovement {
         item.removeStock(this.quantity);
     }
 
-    getDescription(): string {
+    override getDescription(): string {
         return `Sale: Removed ${this.quantity} units of Medicine ID ${this.medicineId}`;
     }
 }
@@ -262,6 +266,7 @@ const movements: StockMovement[] = [
     new SaleMovement(5, 3, 500), // Invalid: insufficient stock
     new SaleMovement(6, 99, 10), // Invalid: medicine not found
 ];
+
 
 // Apply All Movements
 pharmacy.applyMovements(movements);
